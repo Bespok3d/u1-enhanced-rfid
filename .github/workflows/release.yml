@@ -45,7 +45,7 @@ jobs:
         run: sh scripts/tag_version_guard.sh "$RELEASE_TAG"
 
       - id: release
-        uses: Bespok3d/b3-builder@1c4dcd5b89f04d64bfd4b3390fd37ba390f88b9d
+        uses: Bespok3d/b3-builder@a16d46f587d7ee29c87a0b4a2616eb9f69fb75b9 # v0.1.0
         with:
           managed-release: 'true'
           release-tag: ${{ inputs.prospective-tag }}
