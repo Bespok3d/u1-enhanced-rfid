@@ -63,9 +63,8 @@ templates and places the files, wires the symlinks, and restarts the named servi
 2. **Scope it to a user story.** "As a [role], I want [capability] so that [value]." Implement only what
    the story needs: no speculative features, no defensive code for cases that cannot happen.
 3. **Write the change** to the rules above.
-4. **Run the gate and make it green:** `bash scripts/check.sh`. The gate needs the `lib_bespok3d`
-   submodule; if you cloned without it, run
-   `git submodule sync --recursive && git submodule update --init --recursive` first
+4. **Run the gate and make it green:** `bash scripts/check.sh`. The gate needs the shared
+   gate helpers (`@bespok3d/tooling`, pinned in `package.json`); run `npm ci` once first
    (CONTRIBUTING.md has the whole setup).
    This repo ships config, patches, assets, and shell, so the gate runs the shared workspace detectors:
    workflow-pinning, the em-dash guard, and shellcheck. It also runs ruff, mypy, and pytest over the

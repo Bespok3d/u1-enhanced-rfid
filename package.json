@@ -1,0 +1,7 @@
+{
+  "name": "u1-enhanced-rfid-gate",
+  "private": true,
+  "devDependencies": {
+    "@bespok3d/tooling": "0.1.1"
+  }
+}

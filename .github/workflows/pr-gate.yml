@@ -3,12 +3,9 @@
 name: pr-gate
 
 # Every pull request runs this repo's own check suite (scripts/check.sh) plus the shared em-dash and
-# workflow-pinning guards. Those guards live in lib_bespok3d, mounted here as a git submodule, so the
-# checkout must fetch it.
-#
-# lib_bespok3d is public, so the submodule fetch needs no secret. The submodule URL in .gitmodules is
-# relative, so in CI it resolves against this repo's HTTPS origin. The main checkout keeps
-# persist-credentials off, so GITHUB_TOKEN is not left in git config for the fetch to reuse.
+# workflow-pinning guards. Those guards ship in the public npm package @bespok3d/tooling, pinned in
+# package.json, so `npm ci` installs them with no secret. The checkout keeps persist-credentials off,
+# so GITHUB_TOKEN is not left in git config.
 #
 # This is a check-only run: it never builds, packs, signs or publishes, so no signing key is in scope.
 # It holds no secret at all, which is what lets a pull request from a fork pass it. It is deliberately
@@ -25,11 +22,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          submodules: false
           persist-credentials: false
 
-      - name: Fetch the shared-tooling submodule
-        run: git submodule update --init --recursive
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+
+      - name: Install the shared gate helpers
+        run: npm ci
 
       - uses: actions/setup-python@v7
         with:
