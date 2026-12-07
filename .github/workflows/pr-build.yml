@@ -33,7 +33,7 @@ jobs:
     permissions:
       contents: read  # checkout only: no release, no index commit, no comment (see pr-build-comment.yml)
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: Bespok3d/b3-builder@1c4dcd5b89f04d64bfd4b3390fd37ba390f88b9d
         with:
@@ -46,7 +46,7 @@ jobs:
           # and the build stops rather than publishing a name no registry can serve.
           provider-indexes: https://raw.githubusercontent.com/Bespok3d/main-index/main/index.json
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: b3-packages-${{ github.event.repository.name }}
           path: |
@@ -67,7 +67,7 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: printf '%s' "$PR_NUMBER" > "$RUNNER_TEMP/pr-number.txt"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: github.event_name == 'pull_request'
         with:
           name: pr-number
