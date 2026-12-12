@@ -2,6 +2,9 @@
 # SPDX-License-Identifier: GPL-3.0-only
 blank_issues_enabled: false
 contact_links:
+  - name: "Questions and help"
+    url: https://discord.gg/ErHMzNCHrE
+    about: "Talk about Bespok3d on Discord. Botspok3d there knows all the docs and answers questions."
   - name: "A problem with the Bespok3d app"
     url: https://github.com/Bespok3d/Bespok3d-desktop/issues/new/choose
     about: "Finding a printer, the store, installing."
