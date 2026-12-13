@@ -17,7 +17,7 @@ and the working procedure. If you use an AI assistant (many contributors do), po
 **Writing a plugin of your own?** The full plugin documentation lives with the build tool:
 [Bespok3d/b3-builder/doc](https://github.com/Bespok3d/b3-builder/tree/main/doc). It covers the
 anatomy of a plugin, its manifest and its `.b3` package, the six kinds of plugin, signing, the
-release Action, channels, local testing and publishing.
+release Action, channels, local testing and publishing. Publish to Live unless the plugin needs something Live does not support yet; then use a `-pre` version for Staging. Every channel exists on both.
 
 ## Quick start: from clone to pull request
 

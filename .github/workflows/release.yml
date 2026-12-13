@@ -21,7 +21,7 @@ on:
       prospective-tag: { type: string, required: true }
       selected-ids: { type: string, required: true }
       expected-source-sha: { type: string, required: true }
-      release-kind: { type: choice, options: [draft, prerelease, live], default: draft }
+      release-kind: { description: 'draft, prerelease or live. Prerelease means Staging: the package needs something Live does not support yet.', type: choice, options: [draft, prerelease, live], default: draft }
       publish: { type: boolean, default: false }
       prepared-receipt: { type: string, default: '' }
 
